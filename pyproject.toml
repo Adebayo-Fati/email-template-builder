@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "email-template-builder"
+version = "0.1.0"
+description = "A config-driven engine that turns a YAML/JSON report definition into a bulletproof, Outlook-safe HTML email string."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Your Name" }
+]
+keywords = ["email", "html-email", "outlook", "report", "yaml", "template"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Communications :: Email",
+    "Topic :: Text Processing :: Markup :: HTML",
+]
+dependencies = [
+    "pyyaml>=6.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/your-username/email-template-builder"
+
+[tool.setuptools.packages.find]
+where = ["src"]

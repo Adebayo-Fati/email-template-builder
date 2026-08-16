@@ -1,0 +1,85 @@
+# =============================================================================
+#  config.example.yaml  --  free-form-layout example config for email_template_builder.
+#  All data below is FABRICATED for demonstration — no real network, sites,
+#  or organization. Copy this file as your starting template; nothing here
+#  is read by the engine automatically.
+#  Engine: src/email_template_builder/freeform_engine.py
+# =============================================================================
+
+report:
+  eyebrow: "Generic MNO · Availability Brief"
+  title: "Top 10 Districts by Availability"
+  subtitle: "Window {period_start} — {period_end}  ·  Source: sample_network_rna"
+  recipient: "Team"
+  intro: >-
+    The ten strongest districts on the network this window, ranked by mean
+    availability across all active cells. Signal strength tracks sustained
+    uptime — a **full bar denotes 99.95%+** with no unplanned outages.
+  footnotes:
+    - "* Availability = share of monitored cell-minutes reporting in-service."
+    - "* Signal: bars rise and shift red → green with sustained uptime (4 green bars = 99.95%+)."
+  footer:
+    - "Curated by the Reporting Team  ·  Network Operations"
+    - "Automated briefing — please do not reply to this message."
+
+vars:
+  period_start: "02 Aug 2026"
+  period_end: "14 Aug 2026"
+
+# --- theme: fully user-customizable. Every key below can be overridden or
+# omitted per run — this is just one neutral slate/teal palette to start
+# from. See README.md "Re-tinting" for what each key controls. This engine
+# (unlike the fixed one) is meant to have its theme changed freely per run. ---
+theme:
+  ink:        "#1f2937"   # header band -> slate (also the header-rule / totals rule)
+  ink2:       "#111827"   # header gradient end (Outlook shows solid ink)
+  on_header:  "#e6f4f1"   # eyebrow + title rule, light mint, ON the dark band
+  signal:     "#0e8f7d"   # body accent: #1 marker, signal bars, footer mark
+  paper:      "#f7f9f9"   # neutral light card
+  ground:     "#eef1f2"   # cool page backdrop
+  text:       "#1c2528"   # body ink
+  muted:      "#68757a"   # secondary labels
+  subtle:     "#bfdedb"   # subtitle text on the dark header
+  track:      "#dde3e4"   # unfilled signal-bar segment
+  hairline:   "#e3e8e9"   # dividers / card border
+  leader_bg:  "#eafaf6"   # faint teal tint crowning the #1 row
+  panel:      "#eef3f2"   # recessed panel background for the summary block
+
+columns:
+  - { field: rank,     label: "#",            kind: rank,   width: 34 }
+  - { field: district, label: "District",     kind: text }
+  - { field: tech,     label: "Tech",         kind: badge,  width: 72,
+      palette: { "2G": "#5277a3", "3G": "#1f8f74", "4G": "#0e8f7d", "5G": "#7a5aa0" } }
+  - { field: avail,    label: "Availability", kind: metric, width: 96, format: "percent:2" }
+  - { field: avail,    label: "Signal",       kind: signal, width: 62 }
+  - { field: recs,     label: "Cell-days",    kind: num,    width: 84, muted: true, format: thousands }
+
+rows:
+  - { district: "Northvale Central",   tech: "4G", avail: 99.98, recs: 7240 }
+  - { district: "Riverside Heights",   tech: "5G", avail: 99.96, recs: 6105 }
+  - { district: "Westport Bay",        tech: "4G", avail: 99.94, recs: 4380 }
+  - { district: "Southcross Junction", tech: "3G", avail: 99.90, recs: 6920 }
+  - { district: "Eastgate Terrace",    tech: "4G", avail: 99.85, recs: 3010 }
+  - { district: "Highmoor Vale",       tech: "5G", avail: 99.80, recs: 2260 }
+  - { district: "Northvale South",     tech: "4G", avail: 99.72, recs: 2515 }
+  - { district: "Westport North",      tech: "3G", avail: 99.58, recs: 1980 }
+  - { district: "Riverside Docks",     tech: "4G", avail: 99.45, recs: 1760 }
+  - { district: "Southcross Bend",     tech: "5G", avail: 99.28, recs: 1490 }
+
+totals:
+  label_field: district
+  label: "Aggregate"
+  sum: [recs]
+
+summary:
+  title: "Summary"
+  text: >-
+    All ten districts held availability above **99.2%**, with Northvale
+    Central and Riverside Heights sustaining full signal (99.95%+). 4G led
+    coverage across five of the ten, and the cohort logged 37,660 cell-days
+    with no unplanned outages this window.
+  stats:
+    - { value: "99.75%", label: "Avg availability" }
+    - { value: "2 / 10", label: "At full signal" }
+    - { value: "37,660", label: "Total cell-days" }
+    - { value: "5", label: "4G-led districts" }

@@ -1,0 +1,97 @@
+# =============================================================================
+#  config.example.yaml  --  fixed-layout example config for email_template_builder.
+#  All data below is FABRICATED for demonstration — no real network, sites,
+#  or organization. Copy this file as your starting template; nothing here
+#  is read by the engine automatically.
+#  Engine: src/email_template_builder/fixed_engine.py
+# =============================================================================
+
+report:
+  eyebrow: "Generic MNO · Network Ops"
+  title: "Preliminary 2G RNA Degradation Analysis {report_date}"
+  subtitle: "Day: {report_date}  ·  Source: sample_network_rna"
+  recipient: "All"
+  intro: >-
+    Kindly find attached the Preliminary RNA Degradation Analysis and Major Outages Report for {report_date}. RNA performance across all three technologies is summarized below.
+
+    2G recorded **{rna_2g}**, 3G recorded **{rna_3g}**, and 4G recorded **{rna_4g}**.
+    Key outage drivers by region, impacted site counts, and MTTR performance are detailed below.
+  footnotes:
+    - "* RNA: Radio Network Availability — percentage of monitored cell-minutes in-service."
+    - "* MTTR: Mean Time to Restore — average duration from outage onset to service restoration."
+  footer:
+    - "Curated by the Reporting Team  ·  Network Operations"
+    - "Automated — please do not reply to this message."
+
+vars:
+  report_date: "10 Aug 2026"
+  rna_2g: "98.93%"
+  rna_3g: "99.41%"
+  rna_4g: "99.52%"
+
+# --- theme: fully user-customizable. Every key below can be overridden or
+# omitted per run — this is just one neutral slate/teal palette to start
+# from. See README.md "Re-tinting" for what each key controls. ---
+theme:
+  ink:        "#1f2937"   # header band -> slate (also the header-rule / totals rule)
+  ink2:       "#111827"   # header gradient end (Outlook shows solid ink)
+  on_header:  "#e6f4f1"   # eyebrow + title rule, light mint, ON the dark band
+  signal:     "#0e8f7d"   # body accent: #1 marker, signal bars, footer mark
+  paper:      "#f7f9f9"   # neutral light card
+  ground:     "#eef1f2"   # cool page backdrop
+  text:       "#1c2528"   # body ink
+  muted:      "#68757a"   # secondary labels
+  subtle:     "#bfdedb"   # subtitle text on the dark header
+  track:      "#dde3e4"   # unfilled signal-bar segment
+  hairline:   "#e3e8e9"   # dividers / card border
+  leader_bg:  "#eafaf6"   # faint teal tint crowning the #1 row
+  panel:      "#eef3f2"   # recessed panel background for the summary block
+
+columns:
+  - { field: rank,         label: "#",          kind: rank,   width: 28 }
+  - { field: region,       label: "Region",     kind: text,   width: 74 }
+  - { field: cause,        label: "Outage / Cause", kind: text }
+  - { field: sites,        label: "Sites",      kind: num,    width: 34 }
+  - { field: mttr,         label: "MTTR (min)", kind: num,    width: 54, format: "decimal:1" }
+  - { field: bucket,       label: "Bucket",     kind: badge,  width: 64,
+      palette: { "Fiber": "#1f8f74", "Power": "#5277a3", "TX": "#7a5aa0", "Towerco": "#b8862f", "Watt": "#6b7a87" } }
+  - { field: contribution, label: "RNA Impact", kind: metric, width: 72, format: "percent:3" }
+
+rows:
+  - { region: "NORTHVALE",   cause: "Fiber cut near Substation 4 (NV0101 >> NV0144, NV0101 >> NV0177)",       sites: 9,  mttr: 508.15, bucket: "Fiber",   status: "Closed", contribution: 0.000615 }
+  - { region: "WESTPORT",    cause: "Fiber cut along WP0120 >> WP0289, WP0158 >> WP0175, WP0123 >> WP0118",   sites: 44, mttr: 56.20,  bucket: "Fiber",   status: "Closed", contribution: 0.000332 }
+  - { region: "HIGHMOOR",    cause: "Faulty injector pump at HM0019",                                         sites: 13, mttr: 172.73, bucket: "Power",   status: "Closed", contribution: 0.000302 }
+  - { region: "SOUTHCROSS",  cause: "Cabinet high temperature at SC0211",                                     sites: 30, mttr: 72.18,  bucket: "TX",      status: "Closed", contribution: 0.000291 }
+  - { region: "HIGHMOOR",    cause: "Faulty DG at HM0606",                                                    sites: 17, mttr: 126.52, bucket: "Power",   status: "Closed", contribution: 0.000289 }
+  - { region: "WESTPORT",    cause: "Fiber cut along WP0476 >> WP0479, WP0027 >> WP0165",                     sites: 13, mttr: 107.77, bucket: "Fiber",   status: "Closed", contribution: 0.000188 }
+  - { region: "EASTGATE",    cause: "Diesel outage at EG0538",                                                sites: 13, mttr: 104.45, bucket: "Towerco", status: "Closed", contribution: 0.000183 }
+  - { region: "WESTPORT",    cause: "Faulty injector pump at WP0765",                                         sites: 18, mttr: 74.33,  bucket: "Power",   status: "Closed", contribution: 0.000180 }
+  - { region: "SOUTHCROSS",  cause: "Faulty DG at SC0071",                                                    sites: 5,  mttr: 256.65, bucket: "Power",   status: "Closed", contribution: 0.000173 }
+  - { region: "HIGHMOOR",    cause: "Frozen rectifier module reset at HM0038",                                sites: 7,  mttr: 93.00,  bucket: "Power",   status: "Closed", contribution: 0.000088 }
+  - { region: "WESTPORT",    cause: "Faulty DC fan at WP0016",                                                sites: 13, mttr: 49.93,  bucket: "Power",   status: "Closed", contribution: 0.000087 }
+  - { region: "RIVERSIDE",   cause: "Faulty injector pump at RV0201",                                         sites: 5,  mttr: 127.48, bucket: "Power",   status: "Closed", contribution: 0.000086 }
+  - { region: "WESTPORT",    cause: "Fiber cut along WP0118 >> WP0026, WP0121 >> WP0118",                     sites: 13, mttr: 48.33,  bucket: "Fiber",   status: "Closed", contribution: 0.000084 }
+  - { region: "RIVERSIDE",   cause: "Tripped rectifier breaker at RV0247",                                    sites: 13, mttr: 38.02,  bucket: "Power",   status: "Closed", contribution: 0.000066 }
+  - { region: "EASTGATE",    cause: "Shelter high temperature at EG0006",                                     sites: 11, mttr: 36.00,  bucket: "Power",   status: "Closed", contribution: 0.000053 }
+  - { region: "HIGHMOOR",    cause: "Faulty injector pump at HM0026",                                         sites: 15, mttr: 23.75,  bucket: "Power",   status: "Closed", contribution: 0.000048 }
+  - { region: "SOUTHCROSS",  cause: "Diesel outage at SC0420",                                                sites: 5,  mttr: 30.82,  bucket: "Towerco", status: "Closed", contribution: 0.000021 }
+  - { region: "NORTHVALE",   cause: "Grid fluctuation at NV2511",                                             sites: 7,  mttr: 14.98,  bucket: "Watt",    status: "Closed", contribution: 0.000014 }
+
+totals:
+  label_field: region
+  label: "Total (18 incidents)"
+  sum: [sites, contribution]
+
+summary:
+  title: "Summary"
+  text: >-
+    18 logged incidents cost the network **0.31 percentage points** of RNA
+    on 10-Aug-2026 — actual availability landed at 98.93%, versus a
+    theoretical 99.24% had none of these outages occurred. Fiber and Power
+    faults were the most common root causes; a single NORTHVALE fiber cut
+    drove the largest individual impact.
+  stats:
+    - { value: "98.93%", label: "Actual RNA" }
+    - { value: "99.24%", label: "RNA ex. outages" }
+    - { value: "0.31 pts", label: "Total RNA impact" }
+    - { value: "251", label: "Sites impacted" }
